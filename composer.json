@@ -28,7 +28,7 @@
     "extra": {
         "display-name": "View Count Exempt",
         "soft-require": {
-            "phpbb/phpbb": ">=3.3.19"
+            "phpbb/phpbb": ">=3.3.20"
         }
     }
 }

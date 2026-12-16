@@ -42,13 +42,13 @@ class ext extends \phpbb\extension\base
 	}
 
 	/**
-	 * Require phpBB 3.3.19 due to several security fixes in the phpBB software.
+	 * Require phpBB 3.3.20, the first release with core.viewtopic_modify_view_counter_update.
 	 *
 	 * @return bool
 	 */
 	protected function check_phpbb_version()
 	{
-		return phpbb_version_compare(PHPBB_VERSION, '3.3.19', '>=');
+		return phpbb_version_compare(PHPBB_VERSION, '3.3.20', '>=');
 	}
 
 	/**
