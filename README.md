@@ -6,7 +6,7 @@ Stops chosen users, admins and topic authors from adding to topic view counts.
 
 ## Status
 
-**Not usable yet.** phpBB has no event at the point where `viewtopic.php` adds to a topic's view count, so an extension cannot change it without editing core files. This extension is waiting for that event to be added to phpBB. The request is in [`docs/events/viewtopic_modify_view_counter_update.txt`](docs/events/viewtopic_modify_view_counter_update.txt).
+**Not usable yet.** phpBB has no event at the point where `viewtopic.php` adds to a topic's view count, so an extension cannot change it without editing core files. This extension is waiting for that event to be added to phpBB. The request is in [`docs/events/completed/viewtopic_modify_view_counter_update.txt`](docs/events/completed/viewtopic_modify_view_counter_update.txt).
 
 Requested on phpBB.com: [Prevent view count increasing](https://www.phpbb.com/community/viewtopic.php?p=16140973#p16140973).
 
