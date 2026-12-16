@@ -1,10 +1,5 @@
 # TODO
 
-## Waiting on phpBB
-
-- Wait for [`core.viewtopic_modify_view_counter_update`](events/viewtopic_modify_view_counter_update.txt) to be merged: tracker ticket [PHPBB-17745](https://tracker.phpbb.com/browse/PHPBB-17745), pull request [phpbb/phpbb#7092](https://github.com/phpbb/phpbb/pull/7092).
-- Once a phpBB release includes the event, raise the minimum phpBB version in `composer.json` and `ext.php` to that release.
-
 ## Build the extension
 
 - Listener on `core.viewtopic_modify_view_counter_update` that sets `update_view_counters` to false when any of the rules below apply.
