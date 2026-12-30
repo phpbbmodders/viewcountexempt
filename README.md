@@ -14,6 +14,14 @@ Stops chosen users, admins and topic authors from adding to topic view and attac
 
 Requested on phpBB.com: [Prevent view count increasing](https://www.phpbb.com/community/viewtopic.php?p=16140973#p16140973).
 
+## Screenshots
+
+<a href="docs/images/screenshots/viewcountexempt-acp-settings.png"><img src="docs/images/screenshots/viewcountexempt-acp-settings.png" alt="The settings page, with both settings turned on" width="640" height="122"></a>
+
+<a href="docs/images/screenshots/viewcountexempt-permission.png"><img src="docs/images/screenshots/viewcountexempt-permission.png" alt="The permission in the Misc tab of a group's user permissions" width="640" height="330"></a>
+
+With captions: [all screenshots](docs/images/screenshots/README.md).
+
 ## Requirements
 
 - phpBB 3.3.20 or later
