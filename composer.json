@@ -1,10 +1,10 @@
 {
     "name": "phpbbmodders/viewcountexempt",
     "type": "phpbb-extension",
-    "description": "Stops chosen users, admins and topic authors from adding to topic view counts.",
+    "description": "Stops chosen users, admins and topic authors from adding to topic view and attachment counts.",
     "homepage": "https://www.phpbbmodders.com/",
     "version": "1.0.0-dev",
-    "time": "2026-10-18",
+    "time": "2026-12-30",
     "keywords": [
         "phpbb",
         "extension",

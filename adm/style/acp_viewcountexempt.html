@@ -1,0 +1,33 @@
+{% include 'overall_header.html' %}
+
+<h1>{{ lang('ACP_VIEWCOUNTEXEMPT_SETTINGS') }}</h1>
+
+<p>{{ lang('ACP_VIEWCOUNTEXEMPT_SETTINGS_EXPLAIN') }}</p>
+
+<form id="acp_viewcountexempt" method="post" action="{{ U_ACTION }}">
+	<fieldset>
+		<legend>{{ lang('ACP_VIEWCOUNTEXEMPT_WHO') }}</legend>
+		<dl>
+			<dt><label for="viewcountexempt_authors">{{ lang('ACP_VIEWCOUNTEXEMPT_AUTHORS') }}{{ lang('COLON') }}</label><br><span>{{ lang('ACP_VIEWCOUNTEXEMPT_AUTHORS_EXPLAIN') }}</span></dt>
+			<dd>
+				<label><input type="radio" class="radio" id="viewcountexempt_authors" name="viewcountexempt_authors" value="1"{% if S_VIEWCOUNTEXEMPT_AUTHORS %} checked="checked"{% endif %}> {{ lang('YES') }}</label>
+				<label><input type="radio" class="radio" name="viewcountexempt_authors" value="0"{% if not S_VIEWCOUNTEXEMPT_AUTHORS %} checked="checked"{% endif %}> {{ lang('NO') }}</label>
+			</dd>
+		</dl>
+		<dl>
+			<dt><label for="viewcountexempt_admins">{{ lang('ACP_VIEWCOUNTEXEMPT_ADMINS') }}{{ lang('COLON') }}</label><br><span>{{ lang('ACP_VIEWCOUNTEXEMPT_ADMINS_EXPLAIN') }}</span></dt>
+			<dd>
+				<label><input type="radio" class="radio" id="viewcountexempt_admins" name="viewcountexempt_admins" value="1"{% if S_VIEWCOUNTEXEMPT_ADMINS %} checked="checked"{% endif %}> {{ lang('YES') }}</label>
+				<label><input type="radio" class="radio" name="viewcountexempt_admins" value="0"{% if not S_VIEWCOUNTEXEMPT_ADMINS %} checked="checked"{% endif %}> {{ lang('NO') }}</label>
+			</dd>
+		</dl>
+	</fieldset>
+
+	<fieldset class="submit-buttons">
+		<input class="button1" type="submit" id="submit" name="submit" value="{{ lang('SUBMIT') }}">&nbsp;
+		<input class="button2" type="reset" id="reset" name="reset" value="{{ lang('RESET') }}">
+		{{ S_FORM_TOKEN }}
+	</fieldset>
+</form>
+
+{% include 'overall_footer.html' %}
