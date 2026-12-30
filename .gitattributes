@@ -10,3 +10,13 @@
 *.gif binary
 *.webp binary
 *.ico binary
+
+# Not part of the extension package
+.editorconfig	export-ignore
+.gitattributes	export-ignore
+.github/		export-ignore
+.gitignore		export-ignore
+README.md		export-ignore
+docs/			export-ignore
+phpunit.xml.*	export-ignore
+tests/			export-ignore

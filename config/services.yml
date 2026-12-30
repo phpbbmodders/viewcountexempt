@@ -1,0 +1,21 @@
+services:
+    phpbbmodders.viewcountexempt.listener:
+        class: phpbbmodders\viewcountexempt\event\listener
+        arguments:
+            - '@auth'
+            - '@config'
+            - '@dbal.conn'
+            - '@user'
+            - '%tables.topics%'
+        tags:
+            - { name: event.listener }
+
+    phpbbmodders.viewcountexempt.controller.acp:
+        class: phpbbmodders\viewcountexempt\controller\acp_controller
+        arguments:
+            - '@config'
+            - '@language'
+            - '@log'
+            - '@request'
+            - '@template'
+            - '@user'

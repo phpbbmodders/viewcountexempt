@@ -57,3 +57,4 @@ jobs:
     uses: phpbbmodders/.github/.github/workflows/epv.yml@v1
     with:
       EXTNAME: phpbbmodders/viewcountexempt
+      PHPBB_BRANCHES: '["3.3.x", "master"]'

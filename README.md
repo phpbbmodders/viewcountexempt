@@ -2,24 +2,31 @@
 
 [![Tests](https://github.com/phpbbmodders/viewcountexempt/actions/workflows/tests.yml/badge.svg)](https://github.com/phpbbmodders/viewcountexempt/actions/workflows/tests.yml) [![Lint](https://github.com/phpbbmodders/viewcountexempt/actions/workflows/lint.yml/badge.svg)](https://github.com/phpbbmodders/viewcountexempt/actions/workflows/lint.yml)
 
-Stops chosen users, admins and topic authors from adding to topic view counts.
+Stops chosen users, admins and topic authors from adding to topic view and attachment counts.
 
-## Status
+## Features
 
-**Not built yet.** phpBB 3.3.20 added the event this extension needs, `core.viewtopic_modify_view_counter_update`, so it can now change the view count without editing core files. The extension itself has not been written yet. The event request is in [`docs/events/completed/viewtopic_modify_view_counter_update.txt`](docs/events/completed/viewtopic_modify_view_counter_update.txt).
+- A user permission, **Views do not count in topic and attachment counts**, for any users or groups. Nobody has it at first.
+- A setting that leaves out topic authors in the topics they started. Guests are always counted here, because phpBB can't tell one guest from another.
+- A setting that leaves out administrators.
+- Attachments follow the topic: when a user's view of a topic isn't counted, neither are the images shown in it nor the files they download from it. Attachments in private messages are counted as before.
+- Both settings are off at first, so nothing changes until you turn them on. Counts from before are not changed.
 
 Requested on phpBB.com: [Prevent view count increasing](https://www.phpbb.com/community/viewtopic.php?p=16140973#p16140973).
-
-## Planned features
-
-- A **Views do not count** permission, so admins can pick any users or groups whose topic views are not counted.
-- An ACP setting so topic authors don't add views to their own topics.
-- An ACP setting so administrators don't add views.
 
 ## Requirements
 
 - phpBB 3.3.20 or later
 - PHP 8.1 or later
+
+## Installation
+
+1. Download the extension and copy it to `ext/phpbbmodders/viewcountexempt/`, or clone it there:
+   ```
+   git clone https://github.com/phpbbmodders/viewcountexempt.git ext/phpbbmodders/viewcountexempt/
+   ```
+2. Enable **View Count Exempt** in **ACP → Customise → Manage extensions**.
+3. Choose whose views are left out in **ACP → Extensions → View Count Exempt → View Count Exempt settings**.
 
 ## TODO
 
