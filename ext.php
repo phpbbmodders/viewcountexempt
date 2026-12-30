@@ -18,9 +18,9 @@ class ext extends \phpbb\extension\base
 	/**
 	 * Check whether the extension can be enabled.
 	 * The current phpBB and PHP version should meet or
-	 * exceed the minimum version required by this extension:
+	 * exceed the minimum version required by this extension.
 	 *
-	 * @return bool|array
+	 * @return bool|string True, or the message to show when it can't be enabled
 	 * @access public
 	 */
 	public function is_enableable()

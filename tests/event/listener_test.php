@@ -103,7 +103,7 @@ class listener_test extends \phpbb_test_case
 	public function test_download($settings, $permissions, $user_id, $topic_poster, $counted)
 	{
 		$attachment = ['attach_id' => 3, 'topic_id' => 9, 'in_message' => 0, 'is_orphan' => 0];
-		$event = new \phpbb\event\data(['attachment' => $attachment]);
+		$event = new \phpbb\event\data(['thumbnail' => false, 'attachment' => $attachment]);
 
 		// The topic's author is only looked up when it can matter
 		$queries = ($settings[0] && !in_array('u_viewcountexempt', $permissions, true)) ? 1 : 0;
@@ -114,7 +114,7 @@ class listener_test extends \phpbb_test_case
 
 	public function test_download_topic_missing()
 	{
-		$event = new \phpbb\event\data(['attachment' => ['topic_id' => 9, 'in_message' => 0, 'is_orphan' => 0]]);
+		$event = new \phpbb\event\data(['thumbnail' => false, 'attachment' => ['topic_id' => 9, 'in_message' => 0, 'is_orphan' => 0]]);
 
 		$this->get_listener([1, 0], [], self::OTHER, false, 1)->skip_download($event);
 
@@ -123,9 +123,18 @@ class listener_test extends \phpbb_test_case
 
 	public function test_private_message_download_untouched()
 	{
-		$event = new \phpbb\event\data(['attachment' => ['topic_id' => 0, 'in_message' => 1, 'is_orphan' => 0]]);
+		$event = new \phpbb\event\data(['thumbnail' => false, 'attachment' => ['topic_id' => 0, 'in_message' => 1, 'is_orphan' => 0]]);
 
 		$this->get_listener([1, 1], ['a_', 'u_viewcountexempt'], self::OTHER)->skip_download($event);
+
+		$this->assertSame(0, $event['attachment']['is_orphan']);
+	}
+
+	public function test_thumbnail_needs_no_query()
+	{
+		$event = new \phpbb\event\data(['thumbnail' => true, 'attachment' => ['topic_id' => 9, 'in_message' => 0, 'is_orphan' => 0]]);
+
+		$this->get_listener([1, 0], [], self::AUTHOR)->skip_download($event);
 
 		$this->assertSame(0, $event['attachment']['is_orphan']);
 	}

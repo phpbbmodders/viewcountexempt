@@ -104,8 +104,8 @@ class listener implements EventSubscriberInterface
 	{
 		$attachment = $event['attachment'];
 
-		// Private messages have no topic
-		if ($attachment['in_message'] || $attachment['is_orphan'])
+		// Private messages have no topic, and phpBB doesn't count thumbnails or orphans
+		if ($event['thumbnail'] || $attachment['in_message'] || $attachment['is_orphan'])
 		{
 			return;
 		}
